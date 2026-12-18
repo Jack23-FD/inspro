@@ -1,26 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #D8D1C7;
+  --bg-primary: #F4F2EE;
+  --bg-card: #FAF9F6;
+  --bg-secondary: #ECE9E3;
+  --bg-dark: #2C2623;
+  --bg-dark-elevated: #3A332F;
+  --text-primary: #1F1D1B;
+  --text-secondary: #736D65;
+  --text-on-dark: #F7F5F2;
+  --border-subtle: rgba(31, 29, 27, 0.08);
+  --highlight-light: rgba(255, 255, 255, 0.85);
+  --highlight-dark: rgba(255, 255, 255, 0.14);
+  --status-success: #2D8A56;
+  --status-success-tint: #E6F3EC;
+  --status-warning: #D9822B;
+  --status-warning-tint: #FDF3E7;
+  --status-danger: #C94A4A;
+  --status-danger-tint: #FCEBEB;
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --radius-badge: 8px;
+  --font-display: 'Black Ops One', system-ui, sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-primary-surface: var(--bg-primary);
+  --color-card-surface: var(--bg-card);
+  --color-secondary-surface: var(--bg-secondary);
+  --color-dark-hardware: var(--bg-dark);
+  --color-ink: var(--text-primary);
+  --color-ink-muted: var(--text-secondary);
+  --font-sans: var(--font-display);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  font-synthesis: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 100%, rgba(31, 29, 27, 0.06), transparent 55%);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 400;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Raised main dashboard shell */
+.skeuo-shell {
+  background: linear-gradient(180deg, #F6F4F0 0%, #F1EFEA 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--highlight-light),
+    0 20px 48px -12px rgba(31, 29, 27, 0.16),
+    0 4px 14px rgba(31, 29, 27, 0.07);
+}
+
+/* Raised card surface */
+.skeuo-card {
+  background: linear-gradient(180deg, #FCFBF9 0%, #F7F5F1 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--highlight-light),
+    0 8px 20px -4px rgba(31, 29, 27, 0.08),
+    0 2px 6px rgba(31, 29, 27, 0.04);
+}
+
+/* Recessed / inset well (inputs, table container, track bars) */
+.skeuo-recessed {
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(31, 29, 27, 0.06);
+  box-shadow:
+    inset 0 2px 4px rgba(31, 29, 27, 0.07),
+    inset 0 1px 1px rgba(31, 29, 27, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Dark espresso hardware bar */
+.skeuo-dark-bar {
+  background: linear-gradient(180deg, #352E2A 0%, #26211E 100%);
+  border: 1px solid rgba(20, 17, 15, 0.5);
+  box-shadow:
+    inset 0 1px 0 var(--highlight-dark),
+    0 10px 24px -4px rgba(20, 17, 15, 0.35),
+    0 2px 6px rgba(20, 17, 15, 0.2);
+}
+
+/* Tactile dark button */
+.skeuo-btn-dark {
+  background: linear-gradient(180deg, #3A332F 0%, #26211E 100%);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(15, 13, 11, 0.55);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 var(--highlight-dark),
+    0 4px 10px -2px rgba(20, 17, 15, 0.32),
+    0 1px 3px rgba(20, 17, 15, 0.22);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 150ms ease;
+}
+
+.skeuo-btn-dark:hover {
+  background: linear-gradient(180deg, #443C37 0%, #2D2724 100%);
+}
+
+.skeuo-btn-dark:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(20, 17, 15, 0.2);
+}
+
+/* Tactile light button */
+.skeuo-btn-light {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2EFEA 100%);
+  color: var(--text-primary);
+  border: 1px solid rgba(31, 29, 27, 0.1);
+  border-radius: var(--radius-control);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 8px -2px rgba(31, 29, 27, 0.08),
+    0 1px 2px rgba(31, 29, 27, 0.05);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 150ms ease;
+}
+
+.skeuo-btn-light:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EAE6DF 100%);
+}
+
+.skeuo-btn-light:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 3px rgba(31, 29, 27, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.7);
 }
